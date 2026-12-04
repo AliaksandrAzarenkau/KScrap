@@ -1,0 +1,10 @@
+services:
+  db-writer:
+    build: .
+    container_name: sqlite-writer
+    restart: unless-stopped
+    user: "1001:1001"
+    environment:
+      - DB_PATH=/db/app.db
+    volumes:
+      - ./db:/db
